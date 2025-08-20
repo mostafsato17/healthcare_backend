@@ -10,17 +10,16 @@ class ProductController extends Controller
     public function getAllProducts()
     {
         $products = Product::all();
-        return response()->json(['products' => $products]);
+        return response()->json(['products' => $products]); 
     }
-    public function getOnSaleProducts()
+    public function getOnSaleProducts(Request $request)
     {
         $filterByPrice = false;
 
-        $users = Product::query()
-            ->when($filterByPrice, function ($query) {
-                return $query->whereColumn('product_price', 'product_newprice');
-            })
-            ->get();
+       $products = Product::query()
+        ->whereColumn('product_price', '!=', 'product_newprice')
+        ->get();
+        return response()->json(['products' => $products]);
     }
     public function addProduct(Request $request)
     {

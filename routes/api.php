@@ -18,7 +18,7 @@ use App\Http\Controllers\OrdersController;
 //     return $request->user();
 // })->middleware('auth:sanctum');
 
-Route::prefix('user')->group(function () { 
+Route::prefix('user')->group(function () {
     Route::post('/login', [UserController::class, 'userlogin']);
     Route::post('/register', [UserController::class, 'userRegister']);
     Route::get('/getUsers', [UserController::class, 'getAllUser']);
@@ -36,14 +36,15 @@ Route::prefix('article')->group(function () {
     Route::post('/addArticle', [ArticleController::class, 'addArticle']);
     Route::get('/getArticle', [ArticleController::class, 'getAllArticles']);
 });
-Route::prefix('favorite')->group(function () {
-    Route::get('/getFavorite', [FavoriteController::class, 'getFavorite']); 
+Route::prefix('favorite')->group(function () { 
+    Route::get('/getFavorite', [FavoriteController::class, 'getFavorite']);
     Route::post('/addFavorite', [FavoriteController::class, 'addFavorite']);
     Route::post('/removeFavorite', [FavoriteController::class, 'removeFavorite']);
     Route::post('/checkFavorite', [FavoriteController::class, 'checkFavorite']);
 });
 Route::prefix('search')->group(function () {
     Route::post('/search', [SearchController::class, 'search']);
+    Route::post('/productsSearch', [SearchController::class, 'productsSearch']);
 });
 Route::prefix('coupon')->group(function () {
     Route::post('/addCoupon', [CouponController::class, 'addCoupon']);
