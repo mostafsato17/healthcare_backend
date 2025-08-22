@@ -20,7 +20,7 @@ class FavoriteController extends Controller
             'message' => 'Favorites updated Success'
         ]);
     }
-    
+
     public function removeFavorite(Request $request)
     {
         $userId = $request->input('user_id');

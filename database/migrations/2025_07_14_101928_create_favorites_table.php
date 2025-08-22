@@ -11,7 +11,7 @@ return new class extends Migration {
             $table->id();
 
             $table->foreignId('user_id')
-                ->constrained()
+                ->constrained() 
                 ->onDelete('cascade');
 
             $table->foreignId('article_id')

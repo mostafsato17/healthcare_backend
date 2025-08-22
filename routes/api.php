@@ -11,6 +11,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\OrdersController;
+use App\Http\Controllers\CartController;
 
 
 
@@ -34,13 +35,19 @@ Route::prefix('doctor')->group(function () {
 Route::prefix('article')->group(function () {
     Route::post('/favoriteArticles', [ArticleController::class, 'getArticlesWithFavorites']);
     Route::post('/addArticle', [ArticleController::class, 'addArticle']);
-    Route::get('/getArticle', [ArticleController::class, 'getAllArticles']);
+    Route::get('/getArticle', [ArticleController::class, 'getAllArticles']); 
 });
-Route::prefix('favorite')->group(function () { 
+Route::prefix('favorite')->group(function () {
     Route::get('/getFavorite', [FavoriteController::class, 'getFavorite']);
     Route::post('/addFavorite', [FavoriteController::class, 'addFavorite']);
     Route::post('/removeFavorite', [FavoriteController::class, 'removeFavorite']);
     Route::post('/checkFavorite', [FavoriteController::class, 'checkFavorite']);
+});
+Route::prefix('cart')->group(function () {
+    Route::get('/getCart', [CartController::class, 'getProduct']);
+    Route::post('/addCart', [CartController::class, 'addProduct']);
+    Route::post('/removeCart', [CartController::class, 'removeProduct']);
+    // Route::post('/checkCart', [CartController::class, 'checkFavorite']);
 });
 Route::prefix('search')->group(function () {
     Route::post('/search', [SearchController::class, 'search']);
