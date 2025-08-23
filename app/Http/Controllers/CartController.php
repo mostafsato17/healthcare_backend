@@ -8,32 +8,75 @@ use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
 {
-    public function addProduct(Request $request) 
+    public function addProduct(Request $request)
     {
-        $product = Cart::create([
-            'user_id' => $request->input("user_id"),
-            'product_id' => $request->input("product_id"), 
+        $product = Cart::where('user_id', $request->input("user_id"))->where('product_id', $request->input("product_id"))->first();
+        if ($product) {
+            $product->increment('quantity');
+        } else {
+            $product = Cart::create([
+                'user_id' => $request->input('user_id'),
+                'product_id' => $request->input('product_id'),
+                'quantity' => 1,
 
-        ]);
+            ]);
+        }
         return response()->json([
             'status' => 'success',
-            'message' => 'Product add to the cart success'
+            'message' => 'Product add to the cart success',
+            "product" => $product
         ]);
     }
     public function removeProduct(Request $request)
     {
-        $userId = $request->input('user_id');
-        $productId = $request->input('product_id');
+        $cartItem = Cart::where('user_id', $request->input('user_id'))
+            ->where('product_id', $request->input('product_id'))
+            ->first();
 
-        DB::table('carts')->where('user_id', $userId)->where('product_id', $productId)->delete();
+        if ($cartItem) {
+            if ($cartItem->quantity > 1) {
+                $cartItem->decrement('quantity');
+            } else {
+                $cartItem->delete();
+            }
+        }
         return response()->json([
             'status' => 'success',
-            'message' => 'Product has removed from the cart'
+            'message' => 'Product removed from the cart',
         ]);
     }
-    public function getProduct()
+    public function getProduct(Request $request)
     {
-        $cart = Cart::all();
-        return response()->json(['cart' => $cart]);
+        // $cart = Cart::all();
+        $userId = $request->input("user_id");
+        $cart = Cart::with('product')->where('user_id', $userId)->get();
+        $number = Cart::where('user_id', $userId)->sum('quantity');
+
+        return response()->json([
+            'status' => 'success',
+            'cart' => $cart,
+            'number' => $number
+        ]);
     }
+    public function checkoutCart(Request $request)
+    {
+
+        $userId = $request->input("user_id");
+        Cart::where('user_id', $userId)->delete();
+
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Cart checkout success',
+        ]);
+    }
+    // public function countCart(Request $request)
+    // {
+    //     $userId = $request->input("user_id");
+    //     $number = Cart::where('user_id', $userId)->sum('quantity');
+    //     return response()->json([
+    //         'status' => 'success',
+    //         'number' => $number
+    //     ]);
+    // }
 }

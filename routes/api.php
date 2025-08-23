@@ -39,21 +39,22 @@ Route::prefix('article')->group(function () {
 });
 Route::prefix('favorite')->group(function () {
     Route::get('/getFavorite', [FavoriteController::class, 'getFavorite']);
-    Route::post('/addFavorite', [FavoriteController::class, 'addFavorite']);
+    Route::post('/addFavorite', [FavoriteController::class, 'addFavorite']); 
     Route::post('/removeFavorite', [FavoriteController::class, 'removeFavorite']);
     Route::post('/checkFavorite', [FavoriteController::class, 'checkFavorite']);
 });
 Route::prefix('cart')->group(function () {
-    Route::get('/getCart', [CartController::class, 'getProduct']);
+    Route::post('/getCart', [CartController::class, 'getProduct']);
     Route::post('/addCart', [CartController::class, 'addProduct']);
     Route::post('/removeCart', [CartController::class, 'removeProduct']);
-    // Route::post('/checkCart', [CartController::class, 'checkFavorite']);
+    Route::post('/checkoutCart', [CartController::class, 'checkoutCart']);
+    // Route::post('/countCart', [CartController::class, 'countCart']);
 });
-Route::prefix('search')->group(function () {
+Route::prefix('search')->group(function () { 
     Route::post('/search', [SearchController::class, 'search']);
     Route::post('/productsSearch', [SearchController::class, 'productsSearch']);
 });
-Route::prefix('coupon')->group(function () {
+Route::prefix('coupon')->group(function () { 
     Route::post('/addCoupon', [CouponController::class, 'addCoupon']);
     Route::get('/getCoupon', [CouponController::class, 'getAllProducts']);
 });

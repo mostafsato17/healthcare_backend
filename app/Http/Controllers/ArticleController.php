@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ArticleFavoriteView;
+use App\Models\ArticleFavoriteView; 
 use Illuminate\Support\Facades\DB;
 use App\Models\Article;
 use Illuminate\Http\Request;
