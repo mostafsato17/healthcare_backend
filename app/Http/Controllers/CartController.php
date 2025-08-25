@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cart;
+use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -27,6 +28,35 @@ class CartController extends Controller
             "product" => $product
         ]);
     }
+
+
+    public function checkoutCart(Request $request)
+    {
+
+        $userId = $request->input("user_id");
+        Cart::where('user_id', $userId)->delete();
+        $order = Order::create([
+            "orders_userid"        => $userId,
+            "orders_price"         => $request->input("orderPrice", 0.00),
+            "orders_coupon"        => $request->input("orderCoupon", 0),
+            "orders_pricetotal"    => $request->input("orderPriceTotal", 0.00),
+            "orders_date"          => now(),
+            "orders_location"      => 1,
+            "orders_delivery_type" => 0,
+            "orders_delivery_price" => 0.00,
+            "orders_status"        => "pending",
+            "orders_delivery"      => null,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Cart checkout success',
+            "order" => $order
+        ]);
+    }
+
+
+
     public function removeProduct(Request $request)
     {
         $cartItem = Cart::where('user_id', $request->input('user_id'))
@@ -58,16 +88,19 @@ class CartController extends Controller
             'number' => $number
         ]);
     }
-    public function checkoutCart(Request $request)
+
+
+    public function garbageIcon(Request $request)
     {
 
-        $userId = $request->input("user_id");
-        Cart::where('user_id', $userId)->delete();
+        $cartItem = Cart::where('user_id', $request->input('user_id'))
+            ->where('product_id', $request->input('product_id'))
+            ->first();
 
-
+        $cartItem->delete();
         return response()->json([
             'status' => 'success',
-            'message' => 'Cart checkout success',
+            'message' => 'Removed product success',
         ]);
     }
     // public function countCart(Request $request)

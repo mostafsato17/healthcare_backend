@@ -5,20 +5,29 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 
-class ProductController extends Controller 
+class ProductController extends Controller
 {
     public function getAllProducts()
     {
         $products = Product::all();
-        return response()->json(['products' => $products]); 
+        return response()->json(['products' => $products]);
     }
     public function getOnSaleProducts(Request $request)
     {
         $filterByPrice = false;
 
-       $products = Product::query()
-        ->whereColumn('product_price', '!=', 'product_newprice')
-        ->get();
+        $products = Product::query()
+            ->whereColumn('product_price', '!=', 'product_newprice')->inRandomOrder()
+            ->get();
+        return response()->json(['products' => $products]);
+    }
+    public function getSaleProducts(Request $request)
+    {
+        $filterByPrice = false;
+
+        $products = Product::query()
+            ->whereColumn('product_price', '=', 'product_newprice')->inRandomOrder()
+            ->get();
         return response()->json(['products' => $products]);
     }
     public function addProduct(Request $request)

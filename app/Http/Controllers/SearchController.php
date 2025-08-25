@@ -9,7 +9,7 @@ use App\Models\Product;
 
 class SearchController extends Controller
 {
-    public function search(Request $request) 
+    public function search(Request $request)
     {
         $search = $request->get('search');
 
@@ -38,7 +38,7 @@ class SearchController extends Controller
 
 
 
-    public function productsSearch(Request $request)
+    public function productsSearch(Request $request) 
     {
 
         $productSearch = $request->get('search');

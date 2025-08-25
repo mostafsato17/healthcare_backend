@@ -35,11 +35,11 @@ Route::prefix('doctor')->group(function () {
 Route::prefix('article')->group(function () {
     Route::post('/favoriteArticles', [ArticleController::class, 'getArticlesWithFavorites']);
     Route::post('/addArticle', [ArticleController::class, 'addArticle']);
-    Route::get('/getArticle', [ArticleController::class, 'getAllArticles']); 
+    Route::get('/getArticle', [ArticleController::class, 'getAllArticles']);
 });
 Route::prefix('favorite')->group(function () {
     Route::get('/getFavorite', [FavoriteController::class, 'getFavorite']);
-    Route::post('/addFavorite', [FavoriteController::class, 'addFavorite']); 
+    Route::post('/addFavorite', [FavoriteController::class, 'addFavorite']);
     Route::post('/removeFavorite', [FavoriteController::class, 'removeFavorite']);
     Route::post('/checkFavorite', [FavoriteController::class, 'checkFavorite']);
 });
@@ -48,14 +48,16 @@ Route::prefix('cart')->group(function () {
     Route::post('/addCart', [CartController::class, 'addProduct']);
     Route::post('/removeCart', [CartController::class, 'removeProduct']);
     Route::post('/checkoutCart', [CartController::class, 'checkoutCart']);
+    Route::post('/garbageIcon', [CartController::class, 'garbageIcon']);
     // Route::post('/countCart', [CartController::class, 'countCart']);
 });
-Route::prefix('search')->group(function () { 
+Route::prefix('search')->group(function () {
     Route::post('/search', [SearchController::class, 'search']);
     Route::post('/productsSearch', [SearchController::class, 'productsSearch']);
 });
-Route::prefix('coupon')->group(function () { 
+Route::prefix('coupon')->group(function () {
     Route::post('/addCoupon', [CouponController::class, 'addCoupon']);
+    Route::post('/findCoupon', [CouponController::class, 'findCoupon']);
     Route::get('/getCoupon', [CouponController::class, 'getAllProducts']);
 });
 Route::prefix('loaction')->group(function () {
@@ -68,6 +70,7 @@ Route::prefix('product')->group(function () {
     Route::get('/getAllProducts', [ProductController::class, 'getAllProducts']);
     Route::get('/getOnSaleProducts', [ProductController::class, 'getOnSaleProducts']);
     Route::post('/addProduct', [ProductController::class, 'addProduct']);
+    Route::get('/getSaleProducts', [ProductController::class, 'getSaleProducts']);
 });
 // Route::middleware('auth:sanctum')->post('/bookmark', [FavoriteController::class, 'toggle']);
 //http://10.0.2.2:8000/storage/uploads/202508051102_1000001001.png
