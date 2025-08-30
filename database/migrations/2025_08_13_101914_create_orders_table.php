@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('orders_userid');
             $table->unsignedBigInteger('orders_location');
-            $table->boolean('orders_delivery_type')->nullable()->default(0)->comment('1 -> delivery || 0 -> pick up');
+            $table->boolean('orders_delivery_type')->nullable()->default(0)->comment('1 -> delivery || 0 -> pick up'); 
             $table->decimal('orders_price', 10, 2)->default(0);
             $table->decimal('orders_delivery_price', 10, 2)->default(0);
             $table->boolean('orders_coupon')->nullable()->default(0)->comment('1 -> coupon || 0 -> no coupon');

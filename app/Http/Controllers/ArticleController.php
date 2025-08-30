@@ -1,12 +1,12 @@
 <?php
 
 namespace App\Http\Controllers;
-
+ 
 use App\Models\ArticleFavoriteView; 
 use Illuminate\Support\Facades\DB;
 use App\Models\Article;
 use Illuminate\Http\Request;
-
+ 
 class ArticleController extends Controller
 {
     public function getArticlesWithFavorites(Request $request)

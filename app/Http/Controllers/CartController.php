@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cart;
+use App\Models\Favorite;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rules\Exists;
 
 class CartController extends Controller
 {
@@ -77,7 +79,7 @@ class CartController extends Controller
     }
     public function getProduct(Request $request)
     {
-        // $cart = Cart::all();
+
         $userId = $request->input("user_id");
         $cart = Cart::with('product')->where('user_id', $userId)->get();
         $number = Cart::where('user_id', $userId)->sum('quantity');
@@ -103,13 +105,17 @@ class CartController extends Controller
             'message' => 'Removed product success',
         ]);
     }
-    // public function countCart(Request $request)
-    // {
-    //     $userId = $request->input("user_id");
-    //     $number = Cart::where('user_id', $userId)->sum('quantity');
-    //     return response()->json([
-    //         'status' => 'success',
-    //         'number' => $number
-    //     ]);
-    // }
+    public function productQuantity(Request $request)
+    {
+
+        $cartItem = Cart::where('user_id', $request->input('user_id'))
+            ->where('product_id', $request->input('product_id'))->value('quantity') ?? 0;
+
+        $favorites = Favorite::where('user_id', $request->input('user_id'))->where('product_id', $request->input('product_id'))->where('articales_or_product', 0)->exists();
+
+        return response()->json([
+            "status" => $cartItem,
+            "favorite" => $favorites,
+        ]);
+    }
 }
