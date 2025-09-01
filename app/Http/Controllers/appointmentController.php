@@ -52,7 +52,7 @@ class AppointmentController extends Controller
                 'locked' => in_array($timeStr, $booked)
             ];
             $start->addHour();
-        } 
+        }
 
         return response()->json($times);
     }
@@ -85,6 +85,42 @@ class AppointmentController extends Controller
         return response()->json([
             'message' => 'Booked successfully',
             'appointment' => $appointment
+        ]);
+    }
+
+
+    public function getDoctorAppointments(Request $request)
+    {
+        $doctorAppointments = Appointment::where('doctor_id', $request->input('doctor_id'))
+            ->select('appointment_date', 'appointment_time')
+            ->get();
+        return response()->json([
+            'message' => 'Shows successfully',
+            'appointment' => $doctorAppointments
+        ]);
+    }
+
+    public function getNotification(Request $request)
+    {
+        $today = Carbon::today();
+
+        $notification = Appointment::where('user_id', $request->input('user_id'))
+            ->whereDate('appointment_date', '>=', $today)
+            ->with('doctor:id,doctor_name')
+            ->orderBy('appointment_date', 'asc')
+            ->get(['doctor_id', 'appointment_date', 'appointment_time']);
+
+        $data = $notification->map(function ($item) {
+            return [
+                'doctor_name'      => $item->doctor->doctor_name ?? null,
+                'appointment_date' => $item->appointment_date,
+                'appointment_time' => $item->appointment_time,
+            ];
+        });
+
+        return response()->json([
+            'message'      => 'Shows successfully',
+            'notification' => $data
         ]);
     }
 }

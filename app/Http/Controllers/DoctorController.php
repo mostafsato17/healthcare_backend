@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class DoctorController extends Controller
 {
     function addDocotr(Request $request)
-    {
+    { 
         $file = $request->file('doctor_photo');
 
         $originalName = $file->getClientOriginalName();

@@ -18,4 +18,9 @@ class Doctor extends Model
         'doctor_photo',
         'rating',
     ];
+    public function appointments()
+{
+    return $this->hasMany(Appointment::class, 'doctor_id', 'id');
+}
+
 }

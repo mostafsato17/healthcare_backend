@@ -72,7 +72,9 @@ Route::prefix('order')->group(function () {
 Route::prefix('appointments')->group(function () {
     Route::post('/showAppointments', [AppointmentController::class, 'getDays']);
     Route::post('/addAppointments', [AppointmentController::class, 'getTimes']);
-    Route::post('/addAppointments1', [AppointmentController::class, 'book']);
+    Route::post('/bookAppointment', [AppointmentController::class, 'book']);
+    Route::post('/getDoctorAppointments', [AppointmentController::class, 'getDoctorAppointments']);
+    Route::post('/getNotification', [AppointmentController::class, 'getNotification']);
 });
 Route::prefix('product')->group(function () {
     Route::get('/getAllProducts', [ProductController::class, 'getAllProducts']);
